@@ -3,337 +3,178 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f7f3">
 <title>OUR WEDDING | Our Little Beginning</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --bg:#f7f7f3;
-  --paper:#ffffff;
-  --ink:#292d29;
-  --muted:#92988f;
-  --line:#e9ebe5;
-  --green:#758c78;
-  --green-light:#edf2ec;
-  --orange:#d49b76;
-  --shadow:0 5px 24px rgba(40,50,40,.045);
-}
+:root{--bg:#f7f7f3;--paper:#fff;--ink:#292d29;--muted:#92988f;--line:#e9ebe5;--green:#758c78;--pale:#edf2ec;--shadow:0 5px 24px #2832280b}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:'DM Sans','Noto Sans KR',sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans','Noto Sans KR',sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.hidden{display:none!important}
-.container{max-width:1180px;margin:auto;padding:28px 24px 70px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.container{max-width:1120px;margin:auto;padding:25px 20px 65px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}
 .logo{font-size:19px;font-weight:700;letter-spacing:2px}
 .logo span{color:var(--green)}
-.top-actions{display:flex;gap:10px;align-items:center}
-.small-btn{
-  border:1px solid var(--line);background:white;border-radius:10px;
-  padding:9px 13px;color:var(--ink);font-size:12px
-}
-.hero{margin-bottom:30px}
+.status{font-size:11px;color:var(--green)}
+.hero{margin-bottom:28px}
 .eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:700}
-h1{font-size:clamp(28px,5vw,43px);line-height:1.3;margin:12px 0 8px;letter-spacing:-1.5px}
-.subtitle{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:25px 0}
-.stat{
-  background:var(--paper);border:1px solid var(--line);border-radius:17px;
-  padding:20px;box-shadow:var(--shadow)
-}
-.stat-label{font-size:11px;color:var(--muted);margin-bottom:12px}
-.stat-value{font-size:24px;font-weight:700;letter-spacing:-1px}
-.stat-sub{font-size:11px;color:var(--muted);margin-top:7px}
-.panel{
-  background:white;border:1px solid var(--line);border-radius:18px;
-  padding:22px;margin-bottom:17px;box-shadow:var(--shadow)
-}
-.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.panel h2{font-size:16px;margin:0;font-weight:700}
-.panel-desc{font-size:11px;color:var(--muted);margin-top:5px}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:27px 0 17px}
-.tab{
-  border:1px solid var(--line);background:white;padding:10px 16px;
-  border-radius:30px;font-size:12px;color:#777
-}
+h1{font-size:clamp(29px,5vw,44px);line-height:1.35;letter-spacing:-1.5px;margin:12px 0}
+.sub{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:24px 0}
+.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.stat{padding:18px}
+.stat-label{font-size:10px;color:var(--muted);margin-bottom:12px}
+.stat-value{font-size:clamp(18px,2.5vw,25px);font-weight:700;letter-spacing:-1px}
+.stat-sub{font-size:10px;color:var(--muted);margin-top:7px}
+.panel{padding:21px;margin-bottom:15px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+h2{font-size:16px;margin:0}
+.desc{font-size:11px;color:var(--muted);margin-top:5px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:26px 0 16px}
+.tab{border:1px solid var(--line);background:white;border-radius:30px;padding:10px 15px;font-size:12px;color:#777}
 .tab.active{background:var(--ink);color:white;border-color:var(--ink)}
-.form-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.field{
-  width:100%;border:1px solid var(--line);border-radius:10px;
-  padding:12px;background:#fff;outline:none;font-size:13px;color:var(--ink)
-}
+.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;outline:none;font-size:13px;color:var(--ink);min-width:0}
 .field:focus{border-color:var(--green)}
-.form-row .field{flex:1;min-width:130px}
-.primary{
-  background:var(--green);color:white;border:0;border-radius:10px;
-  padding:12px 17px;font-size:12px;font-weight:600
-}
-.secondary{
-  background:var(--green-light);color:var(--green);border:0;
-  border-radius:10px;padding:10px 14px;font-size:12px
-}
-.danger{color:#bd7770;background:#fbefed;border:0;border-radius:8px;padding:7px 10px;font-size:11px}
-.list{display:flex;flex-direction:column;gap:9px}
-.list-item{
-  display:flex;align-items:center;gap:12px;padding:13px;
-  border:1px solid var(--line);border-radius:12px;font-size:13px
-}
-.list-item .grow{flex:1;min-width:0}
-.list-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.form-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.form-row .field{flex:1}
+.primary,.secondary,.danger,.small-btn{border:0;border-radius:10px;padding:11px 15px;font-size:12px}
+.primary{background:var(--green);color:white;font-weight:600}
+.secondary{background:var(--pale);color:var(--green)}
+.small-btn{background:white;border:1px solid var(--line);color:var(--ink)}
+.danger{background:#fbefed;color:#bd7770;padding:7px 10px}
+.list{display:flex;flex-direction:column;gap:9px;margin-top:15px}
+.item{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
 .check{accent-color:var(--green);width:17px;height:17px}
 .done{text-decoration:line-through;color:#a8ada5}
 .amount{font-weight:700;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:25px 10px;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .progress{height:7px;background:#edf0eb;border-radius:20px;overflow:hidden;margin-top:12px}
-.progress>div{height:100%;background:var(--green);border-radius:20px}
-.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:12px}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
-.auth-card{width:min(430px,100%);background:white;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
-.auth-card h1{font-size:30px}
-.auth-card p{font-size:12px;color:var(--muted);line-height:1.7}
-.auth-card .field{margin:7px 0}
-.auth-card .primary{width:100%;margin-top:10px}
-.notice{background:var(--green-light);color:#637b66;padding:12px;border-radius:10px;font-size:11px;line-height:1.7;margin:14px 0}
-.uid-box{background:#f5f6f2;padding:12px;border-radius:10px;font-size:11px;word-break:break-all;margin-top:12px}
-.uid-box button{margin-top:8px}
+.progress div{height:100%;background:var(--green);width:0%;transition:width .2s}
+.notice{background:var(--pale);color:#627b66;padding:13px;border-radius:10px;font-size:11px;line-height:1.7}
+.share-url{font-size:11px;word-break:break-all;background:#f5f6f2;border-radius:9px;padding:12px;margin:10px 0}
 .footer{text-align:center;color:#adb2aa;font-size:10px;padding:25px}
-@media(max-width:750px){
- .container{padding:20px 15px 50px}
- .grid{grid-template-columns:repeat(2,1fr);gap:9px}
- .stat{padding:15px}
- .stat-value{font-size:20px}
- .two-col{grid-template-columns:1fr}
- .panel{padding:17px}
- .topbar{margin-bottom:25px}
-}
+.hidden{display:none!important}
+@media(max-width:700px){.container{padding:19px 14px 50px}.grid{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:14px}.panel{padding:16px}.two{grid-template-columns:1fr}.topbar{margin-bottom:26px}}
 </style>
 </head>
-
 <body>
-
-<!-- 로그인 화면 -->
-<div id="authScreen" class="auth-wrap">
-  <div class="auth-card">
-    <div class="eyebrow">A NEW CHAPTER BEGINS</div>
-    <h1>OUR<br><span style="color:#758c78">WEDDING.</span></h1>
-    <p>우리의 결혼을 준비하는 작은 공간.<br>두 사람의 계획과 꿈을 함께 기록해요.</p>
-
-    <input id="email" class="field" type="email" placeholder="이메일">
-    <input id="password" class="field" type="password" placeholder="비밀번호 (6자 이상)">
-
-    <button class="primary" onclick="signIn()">로그인</button>
-    <button class="secondary" style="width:100%;margin-top:9px" onclick="signUp()">새 계정 만들기</button>
-
-    <div class="notice">
-      두 사람은 각각 계정을 만들어야 해요.<br>
-      첫 로그인 후 표시되는 UID를 서로 다른 계정과 함께 관리자에게 등록하면 공유가 시작됩니다.
-    </div>
-    <div id="authMessage" style="font-size:12px;color:#b66;text-align:center"></div>
-  </div>
-</div>
-
-<!-- 메인 화면 -->
-<div id="appScreen" class="hidden">
 <div class="container">
 
-  <header class="topbar">
-    <div class="logo">OUR <span>WEDDING</span></div>
-    <div class="top-actions">
-      <span id="connection" style="font-size:11px;color:#758c78">연결 확인 중</span>
-      <button class="small-btn" onclick="signOutUser()">로그아웃</button>
-    </div>
-  </header>
+<header class="topbar">
+  <div class="logo">OUR <span>WEDDING</span></div>
+  <div class="status" id="connection">연결 준비 중</div>
+</header>
 
-  <section class="hero">
-    <div class="eyebrow">OUR LITTLE BEGINNING</div>
-    <h1>함께 만들어 갈<br>우리의 새로운 시작.</h1>
-    <div class="subtitle">하나씩 준비하고, 함께 기록하는 우리의 결혼.</div>
-  </section>
+<section class="hero">
+  <div class="eyebrow">OUR LITTLE BEGINNING</div>
+  <h1>함께 만들어 갈<br>우리의 새로운 시작.</h1>
+  <div class="sub">하나씩 준비하고, 함께 기록하는 우리의 결혼.</div>
+</section>
 
-  <section class="grid">
-    <div class="stat">
-      <div class="stat-label">WEDDING D-DAY</div>
-      <div class="stat-value" id="dday">날짜 미정</div>
-      <div class="stat-sub">우리의 결혼식까지</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">PREPARATION</div>
-      <div class="stat-value" id="taskProgress">0%</div>
-      <div class="stat-sub">결혼 준비 진행률</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">TOTAL EXPENSE</div>
-      <div class="stat-value" id="totalExpense">0원</div>
-      <div class="stat-sub">현재까지 기록한 지출</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">OUR HOME GOAL</div>
-      <div class="stat-value" id="homeGoal">0원</div>
-      <div class="stat-sub">신혼집 목표 금액</div>
-    </div>
-  </section>
+<section class="grid">
+  <div class="stat"><div class="stat-label">WEDDING D-DAY</div><div class="stat-value" id="dday">날짜 미정</div><div class="stat-sub">우리의 결혼식까지</div></div>
+  <div class="stat"><div class="stat-label">PREPARATION</div><div class="stat-value" id="taskProgress">0%</div><div class="stat-sub">결혼 준비 진행률</div></div>
+  <div class="stat"><div class="stat-label">TOTAL EXPENSE</div><div class="stat-value" id="totalExpense">0원</div><div class="stat-sub">현재까지 기록한 지출</div></div>
+  <div class="stat"><div class="stat-label">OUR HOME GOAL</div><div class="stat-value" id="homeGoal">0원</div><div class="stat-sub">신혼집 목표 금액</div></div>
+</section>
 
+<section class="panel">
+  <div class="panel-head"><div><h2>우리의 결혼식</h2><div class="desc">The day we become a family.</div></div></div>
+  <div class="form-row">
+    <input id="weddingDate" type="date" class="field">
+    <button class="primary" onclick="saveWeddingDate()">날짜 저장</button>
+  </div>
+</section>
+
+<nav class="tabs">
+  <button class="tab active" onclick="showTab('tasks',this)">결혼 준비</button>
+  <button class="tab" onclick="showTab('budget',this)">예산 관리</button>
+  <button class="tab" onclick="showTab('home',this)">신혼집</button>
+  <button class="tab" onclick="showTab('notes',this)">우리의 기록</button>
+  <button class="tab" onclick="showTab('share',this)">공유 링크</button>
+</nav>
+
+<section id="tab-tasks">
   <div class="panel">
-    <div class="panel-head">
-      <div>
-        <h2>우리의 결혼식</h2>
-        <div class="panel-desc">The day we become a family.</div>
-      </div>
-    </div>
+    <div class="panel-head"><div><h2>Wedding Checklist</h2><div class="desc">우리의 결혼 준비 목록</div></div></div>
     <div class="form-row">
-      <input id="weddingDate" class="field" type="date">
-      <button class="primary" onclick="saveWeddingDate()">날짜 저장</button>
+      <input id="taskInput" class="field" placeholder="준비할 일을 입력해 주세요">
+      <select id="taskCategory" class="field" style="max-width:145px">
+        <option>예식</option><option>스튜디오</option><option>드레스</option><option>메이크업</option><option>예물</option><option>신혼여행</option><option>신혼집</option><option>기타</option>
+      </select>
+      <button class="primary" onclick="addTask()">추가</button>
+    </div>
+    <div id="taskList" class="list"></div>
+  </div>
+</section>
+
+<section id="tab-budget" class="hidden">
+  <div class="two">
+    <div class="panel">
+      <h2>Wedding Budget</h2><div class="desc">우리의 결혼 예산 목표</div>
+      <input id="budgetGoal" type="number" class="field" placeholder="총 예산 (원)" style="margin-top:17px">
+      <button class="primary" style="margin-top:9px" onclick="saveBudgetGoal()">예산 저장</button>
+      <div class="progress"><div id="budgetBar"></div></div>
+      <div class="desc" id="budgetSummary" style="margin-top:9px">예산을 설정해 주세요.</div>
+    </div>
+    <div class="panel">
+      <h2>Add Expense</h2><div class="desc">새로운 지출 기록</div>
+      <input id="expenseName" class="field" placeholder="지출 항목" style="margin-top:14px">
+      <input id="expenseAmount" class="field" type="number" placeholder="금액 (원)" style="margin-top:8px">
+      <select id="expensePayer" class="field" style="margin-top:8px"><option>나</option><option>상대방</option><option>공동</option></select>
+      <select id="expenseCategory" class="field" style="margin-top:8px"><option>예식장</option><option>스드메</option><option>예물</option><option>신혼여행</option><option>가전·가구</option><option>기타</option></select>
+      <button class="primary" style="width:100%;margin-top:9px" onclick="addExpense()">지출 추가</button>
     </div>
   </div>
+  <div class="panel"><h2>Expense History</h2><div class="desc">함께 기록하는 결혼 비용</div><div id="expenseList" class="list"></div></div>
+</section>
 
-  <nav class="tabs">
-    <button class="tab active" onclick="showTab('tasks',this)">결혼 준비</button>
-    <button class="tab" onclick="showTab('budget',this)">예산 관리</button>
-    <button class="tab" onclick="showTab('home',this)">신혼집</button>
-    <button class="tab" onclick="showTab('notes',this)">우리의 기록</button>
-    <button class="tab" onclick="showTab('account',this)">계정 정보</button>
-  </nav>
+<section id="tab-home" class="hidden">
+  <div class="two">
+    <div class="panel"><h2>Our Home Goal</h2><div class="desc">함께 이루고 싶은 신혼집 목표</div><input id="homeGoalInput" class="field" type="number" placeholder="목표 금액 (원)" style="margin-top:16px"><button class="primary" style="margin-top:9px" onclick="saveHomeGoal()">목표 저장</button></div>
+    <div class="panel"><h2>Our Savings</h2><div class="desc">현재 모아 둔 공동 자산</div><input id="savingsInput" class="field" type="number" placeholder="현재 저축액 (원)" style="margin-top:16px"><button class="primary" style="margin-top:9px" onclick="saveSavings()">저축액 저장</button></div>
+  </div>
+  <div class="panel"><h2>Home Progress</h2><div id="homeSummary" class="desc" style="margin-top:10px">목표를 설정해 주세요.</div><div class="progress"><div id="homeBar"></div></div></div>
+  <div class="panel">
+    <h2>Property Notes</h2><div class="desc">관심 있는 집과 청약 정보를 기록해요.</div>
+    <div class="form-row"><input id="propertyName" class="field" placeholder="아파트 / 지역 / 청약명"><input id="propertyPrice" class="field" type="number" placeholder="예상 가격 (원)"><button class="primary" onclick="addProperty()">추가</button></div>
+    <div id="propertyList" class="list"></div>
+  </div>
+</section>
 
-  <!-- 결혼 준비 -->
-  <section id="tab-tasks">
-    <div class="panel">
-      <div class="panel-head">
-        <div><h2>Wedding Checklist</h2><div class="panel-desc">우리의 결혼 준비 목록</div></div>
-      </div>
-      <div class="form-row">
-        <input id="taskInput" class="field" placeholder="준비할 일을 입력해 주세요">
-        <select id="taskCategory" class="field" style="max-width:145px">
-          <option>예식</option><option>스튜디오</option><option>드레스</option>
-          <option>메이크업</option><option>예물</option><option>신혼여행</option>
-          <option>신혼집</option><option>기타</option>
-        </select>
-        <button class="primary" onclick="addTask()">추가</button>
-      </div>
-      <div id="taskList" class="list"></div>
-    </div>
-  </section>
+<section id="tab-notes" class="hidden">
+  <div class="panel">
+    <h2>Our Memories</h2><div class="desc">결혼을 준비하며 나누는 생각과 기록.</div>
+    <textarea id="noteInput" class="field" rows="5" style="margin-top:15px;resize:vertical" placeholder="오늘의 생각, 함께 나눈 이야기, 기억하고 싶은 순간..."></textarea>
+    <button class="primary" style="margin-top:9px" onclick="addNote()">기록 남기기</button>
+    <div id="noteList" class="list"></div>
+  </div>
+</section>
 
-  <!-- 예산 -->
-  <section id="tab-budget" class="hidden">
-    <div class="two-col">
-      <div class="panel">
-        <h2>Wedding Budget</h2>
-        <div class="panel-desc">우리의 결혼 예산</div>
-        <div style="margin-top:18px">
-          <input id="budgetGoal" class="field" type="number" placeholder="총 예산 목표 (원)">
-          <button class="primary" style="margin-top:9px" onclick="saveBudgetGoal()">예산 목표 저장</button>
-        </div>
-        <div class="progress"><div id="budgetBar" style="width:0%"></div></div>
-        <div id="budgetSummary" class="panel-desc" style="margin-top:10px">예산을 설정해 주세요.</div>
-      </div>
-      <div class="panel">
-        <h2>Add Expense</h2>
-        <div class="panel-desc">새로운 지출 기록</div>
-        <div style="margin-top:18px">
-          <input id="expenseName" class="field" placeholder="지출 항목">
-          <input id="expenseAmount" class="field" type="number" placeholder="금액 (원)" style="margin-top:8px">
-          <select id="expensePayer" class="field" style="margin-top:8px">
-            <option>나</option><option>상대방</option><option>공동</option>
-          </select>
-          <select id="expenseCategory" class="field" style="margin-top:8px">
-            <option>예식장</option><option>스드메</option><option>예물</option>
-            <option>신혼여행</option><option>가전·가구</option><option>기타</option>
-          </select>
-          <button class="primary" style="width:100%;margin-top:9px" onclick="addExpense()">지출 추가</button>
-        </div>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>Expense History</h2>
-      <div class="panel-desc">함께 기록하는 결혼 비용</div>
-      <div id="expenseList" class="list" style="margin-top:15px"></div>
-    </div>
-  </section>
+<section id="tab-share" class="hidden">
+  <div class="panel">
+    <h2>Our Private Space</h2>
+    <div class="desc">이 링크 하나로 두 사람이 같은 공간을 사용해요.</div>
+    <div class="notice" style="margin-top:15px">이 링크를 받은 사람은 별도의 로그인이나 초대 코드 없이 공간에 들어올 수 있어요. 링크를 다른 사람에게 전달하지 마세요.</div>
+    <div class="share-url" id="shareUrl">링크 준비 중...</div>
+    <button class="primary" onclick="copyShareLink()">공유 링크 복사</button>
+    <div class="desc" style="margin-top:14px">링크를 잃어버리면 기존 공간에 다시 들어가기 어려울 수 있어요. 안전한 곳에 보관해 주세요.</div>
+  </div>
+</section>
 
-  <!-- 신혼집 -->
-  <section id="tab-home" class="hidden">
-    <div class="two-col">
-      <div class="panel">
-        <h2>Our Home Goal</h2>
-        <div class="panel-desc">함께 이루고 싶은 신혼집 목표</div>
-        <input id="homeGoalInput" class="field" type="number" placeholder="목표 금액 (원)" style="margin-top:18px">
-        <button class="primary" style="margin-top:9px" onclick="saveHomeGoal()">목표 저장</button>
-      </div>
-      <div class="panel">
-        <h2>Our Savings</h2>
-        <div class="panel-desc">현재 모아 둔 공동 자산</div>
-        <input id="savingsInput" class="field" type="number" placeholder="현재 저축액 (원)" style="margin-top:18px">
-        <button class="primary" style="margin-top:9px" onclick="saveSavings()">저축액 저장</button>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>Home Progress</h2>
-      <div id="homeSummary" class="panel-desc" style="margin-top:10px">목표를 설정해 주세요.</div>
-      <div class="progress"><div id="homeBar" style="width:0%"></div></div>
-    </div>
-    <div class="panel">
-      <h2>Property Notes</h2>
-      <div class="panel-desc">관심 있는 집과 청약 정보를 기록해요.</div>
-      <div class="form-row" style="margin-top:17px">
-        <input id="propertyName" class="field" placeholder="아파트 / 지역 / 청약명">
-        <input id="propertyPrice" class="field" type="number" placeholder="예상 가격 (원)">
-        <button class="primary" onclick="addProperty()">추가</button>
-      </div>
-      <div id="propertyList" class="list"></div>
-    </div>
-  </section>
-
-  <!-- 기록 -->
-  <section id="tab-notes" class="hidden">
-    <div class="panel">
-      <h2>Our Memories</h2>
-      <div class="panel-desc">결혼을 준비하며 나누는 생각과 기록.</div>
-      <textarea id="noteInput" class="field" rows="5" style="margin-top:17px;resize:vertical" placeholder="오늘의 생각, 함께 나눈 이야기, 기억하고 싶은 순간..."></textarea>
-      <button class="primary" style="margin-top:9px" onclick="addNote()">기록 남기기</button>
-      <div id="noteList" class="list" style="margin-top:18px"></div>
-    </div>
-  </section>
-
-  <!-- 계정 -->
-  <section id="tab-account" class="hidden">
-    <div class="panel">
-      <h2>Our Private Space</h2>
-      <div class="panel-desc">두 사람만 접근할 수 있도록 계정을 등록해 주세요.</div>
-      <div class="notice">
-        아래 UID를 복사해 두세요. 두 사람의 UID를 확인한 뒤 Firebase Realtime Database의 보안 규칙에 등록해야 공유가 가능합니다.
-      </div>
-      <div class="uid-box">
-        <div id="userEmail"></div>
-        <div id="userUid" style="margin-top:8px"></div>
-        <button class="secondary" onclick="copyUID()">UID 복사</button>
-      </div>
-      <div class="notice">
-        현재 공간 ID: our-couple<br>
-        두 사람의 UID가 보안 규칙에 등록된 뒤 데이터가 실시간으로 동기화됩니다.
-      </div>
-    </div>
-  </section>
-
-  <div class="footer">MADE WITH LOVE · OUR WEDDING</div>
-</div>
+<div class="footer">MADE WITH LOVE · OUR WEDDING</div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {
-  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import {
-  getDatabase, ref, onValue, set, push, remove, update
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getDatabase, ref, onValue, set, push, remove } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAG_L39zp-G7XCpUoqwGXrPgiB4W3brwUw",
@@ -349,273 +190,196 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-const COUPLE_ID = "our-couple";
-const base = `couples/${COUPLE_ID}/data`;
-
-let currentUser = null;
-let data = {};
-let unsubscribe = null;
-
 const $ = id => document.getElementById(id);
 const won = n => Number(n || 0).toLocaleString("ko-KR") + "원";
-const safe = s => String(s ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+const safe = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-function showMessage(message) {
-  $("authMessage").textContent = message;
+function makeToken(){
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  let binary = "";
+  bytes.forEach(b=>binary += String.fromCharCode(b));
+  return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 }
 
-window.signUp = async () => {
-  try {
-    await createUserWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
-    showMessage("");
-  } catch(e) { showMessage(errorText(e)); }
-};
-
-window.signIn = async () => {
-  try {
-    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
-    showMessage("");
-  } catch(e) { showMessage(errorText(e)); }
-};
-
-function errorText(e) {
-  const messages = {
-    "auth/email-already-in-use":"이미 가입된 이메일입니다.",
-    "auth/invalid-email":"이메일 주소를 확인해 주세요.",
-    "auth/weak-password":"비밀번호는 6자 이상 입력해 주세요.",
-    "auth/invalid-credential":"이메일 또는 비밀번호를 확인해 주세요.",
-    "auth/network-request-failed":"네트워크 연결을 확인해 주세요."
-  };
-  return messages[e.code] || e.message;
+let token = location.hash.slice(1);
+if(!/^[A-Za-z0-9_-]{43}$/.test(token)){
+  token = makeToken();
+  history.replaceState(null,"",location.pathname + location.search + "#" + token);
 }
 
-window.signOutUser = () => signOut(auth);
+const dataPath = `couples/${token}/data`;
+let currentData = {};
+let connected = false;
 
-onAuthStateChanged(auth, user => {
-  currentUser = user;
-  if (user) {
-    $("authScreen").classList.add("hidden");
-    $("appScreen").classList.remove("hidden");
-    $("userEmail").textContent = "이메일: " + user.email;
-    $("userUid").textContent = "UID: " + user.uid;
-    connectDatabase();
-  } else {
-    if (unsubscribe) unsubscribe();
-    $("appScreen").classList.add("hidden");
-    $("authScreen").classList.remove("hidden");
+$("shareUrl").textContent = location.href;
+
+function setStatus(message){ $("connection").textContent = message; }
+
+function errorMessage(e){
+  if(e.code === "auth/operation-not-allowed") return "Firebase에서 익명 인증을 활성화해 주세요.";
+  if(e.code === "PERMISSION_DENIED" || e.code === "database/permission-denied") return "데이터베이스 보안 규칙을 확인해 주세요.";
+  return e.message || "연결에 실패했습니다.";
+}
+
+async function start(){
+  try{
+    await signInAnonymously(auth);
+  }catch(e){
+    setStatus("인증 설정 확인 필요");
+    alert(errorMessage(e));
   }
+}
+
+onAuthStateChanged(auth,user=>{
+  if(!user) return;
+  const dataRef = ref(db,dataPath);
+  setStatus("데이터 연결 중...");
+  onValue(dataRef,snapshot=>{
+    currentData = snapshot.val() || {};
+    connected = true;
+    setStatus("실시간 동기화 중");
+    renderAll();
+  },error=>{
+    connected = false;
+    setStatus("접근 권한 확인 필요");
+    console.error(error);
+    alert("데이터베이스에 접근할 수 없습니다.\nFirebase 보안 규칙을 확인해 주세요.");
+  });
 });
 
-function connectDatabase() {
-  if (unsubscribe) unsubscribe();
-  const dataRef = ref(db, base);
-  $("connection").textContent = "데이터 연결 중";
-
-  unsubscribe = onValue(dataRef, snapshot => {
-    data = snapshot.val() || {};
-    $("connection").textContent = "실시간 동기화 중";
-    renderAll();
-  }, error => {
-    $("connection").textContent = "접근 권한 확인 필요";
-    alert("데이터베이스에 접근할 수 없습니다.\nFirebase 보안 규칙에 현재 계정 UID를 등록했는지 확인해 주세요.");
-  });
+async function save(path,value){
+  if(!connected) return alert("아직 데이터베이스에 연결되지 않았어요.");
+  try{ await set(ref(db,`${dataPath}/${path}`),value); }
+  catch(e){ alert("저장 실패: "+errorMessage(e)); }
 }
 
-async function write(path, value) {
-  if (!currentUser) return;
-  try {
-    await set(ref(db, `${base}/${path}`), value);
-  } catch(e) {
-    alert("저장하지 못했습니다. Firebase 보안 규칙과 연결 상태를 확인해 주세요.\n" + e.message);
-  }
+async function add(path,value){
+  if(!connected) return alert("아직 데이터베이스에 연결되지 않았어요.");
+  try{ await set(push(ref(db,`${dataPath}/${path}`)),value); }
+  catch(e){ alert("저장 실패: "+errorMessage(e)); }
 }
 
-async function add(path, value) {
-  if (!currentUser) return;
-  try {
-    await set(push(ref(db, `${base}/${path}`)), value);
-  } catch(e) {
-    alert("저장하지 못했습니다. Firebase 보안 규칙을 확인해 주세요.\n" + e.message);
-  }
+async function del(path,id){
+  if(!connected) return;
+  if(!confirm("이 항목을 삭제할까요?")) return;
+  try{ await remove(ref(db,`${dataPath}/${path}/${id}`)); }
+  catch(e){ alert("삭제 실패: "+errorMessage(e)); }
 }
 
-async function deleteItem(path, key) {
-  if (!currentUser) return;
-  try {
-    await remove(ref(db, `${base}/${path}/${key}`));
-  } catch(e) {
-    alert("삭제하지 못했습니다. " + e.message);
-  }
+function renderAll(){
+  renderTasks(); renderExpenses(); renderProperties(); renderNotes(); renderStats(); renderHome();
+  $("weddingDate").value = currentData.weddingDate || "";
+  $("budgetGoal").value = currentData.budgetGoal || "";
+  $("homeGoalInput").value = currentData.homeGoal || "";
+  $("savingsInput").value = currentData.savings || "";
 }
 
-function renderAll() {
-  renderTasks();
-  renderExpenses();
-  renderHome();
-  renderProperties();
-  renderNotes();
-  renderStats();
-  $("weddingDate").value = data.weddingDate || "";
-  $("budgetGoal").value = data.budgetGoal || "";
-  $("homeGoalInput").value = data.homeGoal || "";
-  $("savingsInput").value = data.savings || "";
-}
-
-function renderTasks() {
-  const tasks = data.tasks || {};
-  const entries = Object.entries(tasks);
-  $("taskList").innerHTML = entries.length ? entries.map(([id,t]) => `
-    <div class="list-item">
-      <input class="check" type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask('${id}',this.checked)">
-      <div class="grow ${t.done ? "done" : ""}">${safe(t.title)}<small>${safe(t.category || "기타")}</small></div>
-      <button class="danger" onclick="removeTask('${id}')">삭제</button>
+function renderTasks(){
+  const entries = Object.entries(currentData.tasks || {});
+  $("taskList").innerHTML = entries.length ? entries.map(([id,t])=>`
+    <div class="item">
+      <input class="check" type="checkbox" ${t.done?"checked":""} onchange="toggleTask('${id}',this.checked)">
+      <div class="grow ${t.done?"done":""}">${safe(t.title)}<small>${safe(t.category)}</small></div>
+      <button class="danger" onclick="deleteTask('${id}')">삭제</button>
     </div>`).join("") : '<div class="empty">아직 등록된 준비 항목이 없어요.</div>';
 }
-
-window.addTask = async () => {
-  const title = $("taskInput").value.trim();
-  if (!title) return alert("준비할 일을 입력해 주세요.");
-  await add("tasks", {
-    title, category:$("taskCategory").value, done:false, createdAt:Date.now()
-  });
-  $("taskInput").value = "";
+window.addTask = async ()=>{
+  const title=$("taskInput").value.trim();
+  if(!title) return alert("준비할 일을 입력해 주세요.");
+  await add("tasks",{title,category:$("taskCategory").value,done:false,createdAt:Date.now()});
+  $("taskInput").value="";
 };
+window.toggleTask=(id,done)=>save(`tasks/${id}/done`,done);
+window.deleteTask=id=>del("tasks",id);
 
-window.toggleTask = async (id, done) => {
-  await write(`tasks/${id}/done`, done);
+function renderExpenses(){
+  const entries=Object.entries(currentData.expenses||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  $("expenseList").innerHTML=entries.length?entries.map(([id,e])=>`
+    <div class="item"><div class="grow">${safe(e.name)}<small>${safe(e.category)} · 결제자: ${safe(e.payer)}</small></div><div class="amount">${won(e.amount)}</div><button class="danger" onclick="deleteExpense('${id}')">삭제</button></div>`).join(""):'<div class="empty">아직 지출 기록이 없어요.</div>';
+}
+window.addExpense=async()=>{
+  const name=$("expenseName").value.trim(), amount=Number($("expenseAmount").value);
+  if(!name||!Number.isFinite(amount)||amount<=0) return alert("항목과 금액을 확인해 주세요.");
+  await add("expenses",{name,amount,payer:$("expensePayer").value,category:$("expenseCategory").value,createdAt:Date.now()});
+  $("expenseName").value=""; $("expenseAmount").value="";
 };
+window.deleteExpense=id=>del("expenses",id);
+window.saveBudgetGoal=()=>save("budgetGoal",Math.max(0,Number($("budgetGoal").value)||0));
 
-window.removeTask = id => deleteItem("tasks", id);
+function renderHome(){
+  const goal=Number(currentData.homeGoal||0), savings=Number(currentData.savings||0);
+  const pct=goal>0?Math.min(100,savings/goal*100):0;
+  $("homeSummary").textContent=`현재 저축액 ${won(savings)} / 목표 ${won(goal)} (${pct.toFixed(1)}%)`;
+  $("homeBar").style.width=pct+"%";
+}
+window.saveHomeGoal=()=>save("homeGoal",Math.max(0,Number($("homeGoalInput").value)||0));
+window.saveSavings=()=>save("savings",Math.max(0,Number($("savingsInput").value)||0));
 
-function renderExpenses() {
-  const expenses = data.expenses || {};
-  const entries = Object.entries(expenses).sort((a,b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
-  $("expenseList").innerHTML = entries.length ? entries.map(([id,e]) => `
-    <div class="list-item">
-      <div class="grow">${safe(e.name)}<small>${safe(e.category)} · 결제자: ${safe(e.payer)}</small></div>
-      <div class="amount">${won(e.amount)}</div>
-      <button class="danger" onclick="removeExpense('${id}')">삭제</button>
-    </div>`).join("") : '<div class="empty">아직 지출 기록이 없어요.</div>';
+function renderProperties(){
+  const entries=Object.entries(currentData.properties||{});
+  $("propertyList").innerHTML=entries.length?entries.map(([id,p])=>`
+    <div class="item"><div class="grow">${safe(p.name)}<small>예상 금액: ${won(p.price)}</small></div><button class="danger" onclick="deleteProperty('${id}')">삭제</button></div>`).join(""):'<div class="empty">관심 있는 집을 기록해 보세요.</div>';
+}
+window.addProperty=async()=>{
+  const name=$("propertyName").value.trim(),price=Number($("propertyPrice").value)||0;
+  if(!name)return alert("매물 또는 지역명을 입력해 주세요.");
+  await add("properties",{name,price,createdAt:Date.now()});
+  $("propertyName").value="";$("propertyPrice").value="";
+};
+window.deleteProperty=id=>del("properties",id);
+
+function renderNotes(){
+  const entries=Object.entries(currentData.notes||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  $("noteList").innerHTML=entries.length?entries.map(([id,n])=>`
+    <div class="item"><div class="grow">${safe(n.text)}<small>${new Date(n.createdAt).toLocaleString("ko-KR")}</small></div><button class="danger" onclick="deleteNote('${id}')">삭제</button></div>`).join(""):'<div class="empty">우리의 첫 기록을 남겨 보세요.</div>';
+}
+window.addNote=async()=>{
+  const text=$("noteInput").value.trim();
+  if(!text)return alert("기록할 내용을 입력해 주세요.");
+  await add("notes",{text,createdAt:Date.now()});
+  $("noteInput").value="";
+};
+window.deleteNote=id=>del("notes",id);
+
+function renderStats(){
+  const tasks=Object.values(currentData.tasks||{});
+  const done=tasks.filter(t=>t.done).length;
+  $("taskProgress").textContent=(tasks.length?Math.round(done/tasks.length*100):0)+"%";
+  const expenses=Object.values(currentData.expenses||{});
+  const total=expenses.reduce((sum,e)=>sum+Number(e.amount||0),0);
+  $("totalExpense").textContent=won(total);
+  $("homeGoal").textContent=won(currentData.homeGoal||0);
+  const goal=Number(currentData.budgetGoal||0);
+  const pct=goal>0?Math.min(100,total/goal*100):0;
+  $("budgetBar").style.width=pct+"%";
+  $("budgetSummary").textContent=`현재 지출 ${won(total)} / 예산 ${won(goal)} (${pct.toFixed(1)}%)`;
+  const date=currentData.weddingDate;
+  if(!date){$("dday").textContent="날짜 미정";return;}
+  const today=new Date();today.setHours(0,0,0,0);
+  const diff=Math.ceil((new Date(date+"T00:00:00")-today)/86400000);
+  $("dday").textContent=diff>0?"D-"+diff:diff===0?"D-DAY":"D+"+Math.abs(diff);
 }
 
-window.addExpense = async () => {
-  const name = $("expenseName").value.trim();
-  const amount = Number($("expenseAmount").value);
-  if (!name || !amount || amount < 0) return alert("항목과 금액을 확인해 주세요.");
-  await add("expenses", {
-    name, amount, payer:$("expensePayer").value,
-    category:$("expenseCategory").value, createdAt:Date.now()
-  });
-  $("expenseName").value = "";
-  $("expenseAmount").value = "";
+window.saveWeddingDate=()=>{
+  const date=$("weddingDate").value;
+  if(!date)return alert("결혼식 날짜를 선택해 주세요.");
+  save("weddingDate",date);
 };
 
-window.removeExpense = id => deleteItem("expenses", id);
-
-window.saveBudgetGoal = () => write("budgetGoal", Number($("budgetGoal").value || 0));
-
-function renderHome() {
-  const goal = Number(data.homeGoal || 0);
-  const savings = Number(data.savings || 0);
-  const pct = goal > 0 ? Math.min(100, savings / goal * 100) : 0;
-  $("homeSummary").textContent = `현재 저축액 ${won(savings)} / 목표 ${won(goal)} (${pct.toFixed(1)}%)`;
-  $("homeBar").style.width = pct + "%";
-}
-
-window.saveHomeGoal = () => write("homeGoal", Number($("homeGoalInput").value || 0));
-window.saveSavings = () => write("savings", Number($("savingsInput").value || 0));
-
-function renderProperties() {
-  const properties = data.properties || {};
-  const entries = Object.entries(properties);
-  $("propertyList").innerHTML = entries.length ? entries.map(([id,p]) => `
-    <div class="list-item">
-      <div class="grow">${safe(p.name)}<small>예상 금액: ${won(p.price)}</small></div>
-      <button class="danger" onclick="removeProperty('${id}')">삭제</button>
-    </div>`).join("") : '<div class="empty">관심 있는 집을 기록해 보세요.</div>';
-}
-
-window.addProperty = async () => {
-  const name = $("propertyName").value.trim();
-  const price = Number($("propertyPrice").value || 0);
-  if (!name) return alert("매물 또는 지역명을 입력해 주세요.");
-  await add("properties", {name,price,createdAt:Date.now()});
-  $("propertyName").value = "";
-  $("propertyPrice").value = "";
-};
-
-window.removeProperty = id => deleteItem("properties", id);
-
-function renderNotes() {
-  const notes = data.notes || {};
-  const entries = Object.entries(notes).sort((a,b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
-  $("noteList").innerHTML = entries.length ? entries.map(([id,n]) => `
-    <div class="list-item">
-      <div class="grow">${safe(n.text)}<small>${new Date(n.createdAt).toLocaleString("ko-KR")}</small></div>
-      <button class="danger" onclick="removeNote('${id}')">삭제</button>
-    </div>`).join("") : '<div class="empty">우리의 첫 기록을 남겨 보세요.</div>';
-}
-
-window.addNote = async () => {
-  const text = $("noteInput").value.trim();
-  if (!text) return alert("기록할 내용을 입력해 주세요.");
-  await add("notes", {text,createdAt:Date.now()});
-  $("noteInput").value = "";
-};
-
-window.removeNote = id => deleteItem("notes", id);
-
-function renderStats() {
-  const tasks = Object.values(data.tasks || {});
-  const done = tasks.filter(t => t.done).length;
-  const progress = tasks.length ? Math.round(done / tasks.length * 100) : 0;
-  const expenses = Object.values(data.expenses || {});
-  const total = expenses.reduce((sum,e) => sum + Number(e.amount || 0), 0);
-
-  $("taskProgress").textContent = progress + "%";
-  $("totalExpense").textContent = won(total);
-  $("homeGoal").textContent = won(data.homeGoal || 0);
-
-  const goal = Number(data.budgetGoal || 0);
-  const pct = goal > 0 ? Math.min(100,total / goal * 100) : 0;
-  $("budgetBar").style.width = pct + "%";
-  $("budgetSummary").textContent = `현재 지출 ${won(total)} / 예산 ${won(goal)} (${pct.toFixed(1)}%)`;
-
-  const date = data.weddingDate;
-  if (!date) {
-    $("dday").textContent = "날짜 미정";
-  } else {
-    const today = new Date();
-    today.setHours(0,0,0,0);
-    const target = new Date(date + "T00:00:00");
-    const diff = Math.ceil((target - today) / 86400000);
-    $("dday").textContent = diff > 0 ? "D-" + diff : diff === 0 ? "D-DAY" : "D+" + Math.abs(diff);
-  }
-}
-
-window.saveWeddingDate = () => {
-  const date = $("weddingDate").value;
-  if (!date) return alert("결혼식 날짜를 선택해 주세요.");
-  write("weddingDate", date);
-};
-
-window.showTab = (name, button) => {
-  document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.add("hidden"));
-  $("tab-" + name).classList.remove("hidden");
-  document.querySelectorAll(".tab").forEach(el => el.classList.remove("active"));
+window.showTab=(name,button)=>{
+  document.querySelectorAll('[id^="tab-"]').forEach(el=>el.classList.add("hidden"));
+  $("tab-"+name).classList.remove("hidden");
+  document.querySelectorAll(".tab").forEach(el=>el.classList.remove("active"));
   button.classList.add("active");
 };
 
-window.copyUID = async () => {
-  try {
-    await navigator.clipboard.writeText(currentUser.uid);
-    alert("UID를 복사했어요.");
-  } catch(e) {
-    alert("UID를 직접 선택해 복사해 주세요.");
-  }
+window.copyShareLink=async()=>{
+  try{await navigator.clipboard.writeText(location.href);alert("공유 링크를 복사했어요. 상대방에게 전달해 주세요.");}
+  catch(e){alert("주소창의 전체 주소를 복사해 주세요.");}
 };
+
+start();
 </script>
 </body>
 </html>
