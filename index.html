@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -6,93 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f7f3">
 <title>OUR WEDDING</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #f7f7f3;
-  --paper: #ffffff;
-  --ink: #292d29;
-  --muted: #92988f;
-  --line: #e9ebe5;
-  --green: #758c78;
-  --green-dark: #536b57;
-  --green-light: #edf2eb;
-  --gold: #c49b58;
-  --red: #c87970;
-  --shadow: 0 8px 30px rgba(45,55,45,.045);
+  --bg:#f7f7f3; --paper:#fff; --ink:#292d29; --muted:#92988f;
+  --line:#e9ebe5; --green:#758c78; --green-dark:#536b57;
+  --green-light:#edf2eb; --gold:#c49b58; --red:#c87970;
+  --shadow:0 8px 30px rgba(45,55,45,.045);
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: 'DM Sans','Noto Sans KR',sans-serif;
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans','Noto Sans KR',sans-serif; }
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+.hidden { display:none !important; }
+
+/* 시작 화면 */
+.landing {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:30px 18px;
 }
-button, input, select, textarea { font: inherit; }
-button { cursor: pointer; }
-.app { max-width: 1120px; margin: auto; padding: 38px 24px 80px; }
-header { margin-bottom: 30px; }
-.eyebrow {
-  color: var(--green);
-  font-size: 11px;
-  letter-spacing: 3px;
-  font-weight: 700;
-  margin-bottom: 12px;
+.landing-inner { width:100%; max-width:560px; text-align:center; }
+.landing-eyebrow { color:var(--green); font-size:11px; letter-spacing:4px; font-weight:700; margin-bottom:18px; }
+.landing h1 { font-size:clamp(42px,9vw,68px); letter-spacing:-3px; font-weight:600; margin:0; }
+.landing-subtitle { color:var(--muted); font-size:14px; line-height:1.8; margin:16px 0 34px; }
+.landing-card {
+  background:white; border:1px solid var(--line); border-radius:22px;
+  padding:28px; box-shadow:var(--shadow); text-align:left;
 }
-h1 {
-  font-family: 'DM Sans',sans-serif;
-  font-size: clamp(34px,6vw,54px);
-  letter-spacing: -2px;
-  margin: 0;
-  font-weight: 600;
+.landing-card h2 { font-size:17px; margin:0 0 8px; }
+.landing-card p { color:var(--muted); font-size:12px; line-height:1.7; margin:0 0 20px; }
+.landing-divider { display:flex; align-items:center; gap:12px; color:#a5aaa2; font-size:11px; margin:22px 0; }
+.landing-divider::before,.landing-divider::after { content:""; flex:1; height:1px; background:var(--line); }
+.landing-input { width:100%; border:1px solid var(--line); border-radius:10px; background:#fcfcfa; padding:13px; font-size:13px; outline:none; margin-bottom:9px; }
+.landing-input:focus { border-color:#9aaf9b; }
+.landing-btn {
+  width:100%; border:0; border-radius:11px; padding:14px 16px;
+  background:var(--green); color:white; font-size:13px; font-weight:700;
 }
-.subtitle { color: var(--muted); margin-top: 10px; font-size: 14px; }
-.topline {
-  display:flex; justify-content:space-between; align-items:center;
-  gap:12px; margin-top:24px; flex-wrap:wrap;
-}
+.landing-btn:hover { background:var(--green-dark); }
+.landing-btn.secondary { background:var(--green-light); color:var(--green-dark); }
+.landing-btn.secondary:hover { background:#e2ebdf; }
+.landing-foot { color:#b0b5ad; font-size:10px; letter-spacing:2px; margin-top:25px; }
+
+/* 기존 앱 */
+.app { max-width:1120px; margin:auto; padding:38px 24px 80px; }
+header { margin-bottom:30px; }
+.eyebrow { color:var(--green); font-size:11px; letter-spacing:3px; font-weight:700; margin-bottom:12px; }
+h1 { font-family:'DM Sans',sans-serif; font-size:clamp(34px,6vw,54px); letter-spacing:-2px; margin:0; font-weight:600; }
+.subtitle { color:var(--muted); margin-top:10px; font-size:14px; }
+.topline { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:24px; flex-wrap:wrap; }
 .sync { font-size:12px; color:var(--muted); }
-.sync::before {
-  content:""; display:inline-block; width:7px; height:7px;
-  border-radius:50%; background:#8ca58d; margin-right:7px;
-}
-.tabs {
-  display:flex; gap:7px; overflow-x:auto; padding:7px;
-  background:#eeefe9; border-radius:14px; margin:26px 0;
-}
-.tab {
-  border:0; background:transparent; color:#858b82;
-  padding:12px 16px; border-radius:10px; white-space:nowrap;
-  font-size:13px; font-weight:600;
-}
+.sync::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:#8ca58d; margin-right:7px; }
+.tabs { display:flex; gap:7px; overflow-x:auto; padding:7px; background:#eeefe9; border-radius:14px; margin:26px 0; }
+.tab { border:0; background:transparent; color:#858b82; padding:12px 16px; border-radius:10px; white-space:nowrap; font-size:13px; font-weight:600; }
 .tab.active { background:white; color:var(--green-dark); box-shadow:0 2px 8px #0000000a; }
-.panel {
-  background:var(--paper); border:1px solid var(--line);
-  border-radius:18px; padding:24px; box-shadow:var(--shadow);
-  margin-bottom:18px;
-}
+.panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:24px; box-shadow:var(--shadow); margin-bottom:18px; }
 .panel h2 { font-size:17px; margin:0 0 6px; }
 .panel-desc { color:var(--muted); font-size:12px; margin:0 0 20px; }
 .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .field { margin-bottom:15px; }
-.field label {
-  display:block; font-size:12px; font-weight:600;
-  color:#737b72; margin-bottom:8px;
-}
-input, select, textarea {
-  width:100%; border:1px solid var(--line); border-radius:10px;
-  background:#fcfcfa; padding:12px 13px; outline:none;
-  color:var(--ink); font-size:13px;
-}
-input:focus, select:focus, textarea:focus { border-color:#9aaf9b; }
+.field label { display:block; font-size:12px; font-weight:600; color:#737b72; margin-bottom:8px; }
+input,select,textarea { width:100%; border:1px solid var(--line); border-radius:10px; background:#fcfcfa; padding:12px 13px; outline:none; color:var(--ink); font-size:13px; }
+input:focus,select:focus,textarea:focus { border-color:#9aaf9b; }
 textarea { resize:vertical; min-height:82px; line-height:1.6; }
-.btn {
-  border:0; border-radius:10px; padding:11px 16px;
-  background:var(--green); color:white; font-size:13px; font-weight:600;
-}
+.btn { border:0; border-radius:10px; padding:11px 16px; background:var(--green); color:white; font-size:13px; font-weight:600; }
 .btn:hover { background:var(--green-dark); }
 .btn.light { background:var(--green-light); color:var(--green-dark); }
 .btn.light:hover { background:#e2ebdf; }
@@ -100,64 +78,38 @@ textarea { resize:vertical; min-height:82px; line-height:1.6; }
 .btn.small { padding:8px 11px; font-size:11px; }
 .btn.full { width:100%; }
 .actions { display:flex; gap:8px; flex-wrap:wrap; }
-.hidden { display:none !important; }
-.empty {
-  text-align:center; color:var(--muted); padding:38px 15px;
-  font-size:13px; line-height:1.8;
-}
+.empty { text-align:center; color:var(--muted); padding:38px 15px; font-size:13px; line-height:1.8; }
 .stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-.stat {
-  padding:18px; background:#fafbf8; border:1px solid var(--line);
-  border-radius:14px;
-}
+.stat { padding:18px; background:#fafbf8; border:1px solid var(--line); border-radius:14px; }
 .stat-label { color:var(--muted); font-size:11px; }
 .stat-value { font-size:23px; font-weight:700; margin-top:8px; }
-.task-list, .item-list { display:grid; gap:10px; }
-.task {
-  display:flex; align-items:center; gap:12px; padding:13px 14px;
-  border:1px solid var(--line); border-radius:12px;
-}
+.task-list,.item-list { display:grid; gap:10px; }
+.task { display:flex; align-items:center; gap:12px; padding:13px 14px; border:1px solid var(--line); border-radius:12px; }
 .task input[type=checkbox] { width:17px; height:17px; accent-color:var(--green); }
 .task.done .task-name { color:#a5aaa2; text-decoration:line-through; }
 .task-name { flex:1; font-size:13px; }
 .task-meta { font-size:11px; color:var(--muted); }
-.item-card {
-  border:1px solid var(--line); border-radius:14px; padding:16px;
-  background:#fff;
-}
+.item-card { border:1px solid var(--line); border-radius:14px; padding:16px; background:#fff; }
 .item-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
 .item-title { font-size:14px; font-weight:700; word-break:break-word; }
 .item-sub { color:var(--muted); font-size:11px; margin-top:6px; word-break:break-all; }
 .item-note { color:#737b72; font-size:12px; line-height:1.7; margin-top:12px; white-space:pre-wrap; }
-.tag {
-  display:inline-block; padding:5px 8px; border-radius:7px;
-  background:var(--green-light); color:var(--green-dark);
-  font-size:10px; font-weight:600; margin-bottom:9px;
-}
+.tag { display:inline-block; padding:5px 8px; border-radius:7px; background:var(--green-light); color:var(--green-dark); font-size:10px; font-weight:600; margin-bottom:9px; }
 .star { color:var(--gold); font-size:18px; border:0; background:none; padding:0 3px; }
 .card-actions { display:flex; gap:7px; margin-top:14px; flex-wrap:wrap; }
 .card-actions a { text-decoration:none; }
 .filter-row { display:flex; gap:7px; overflow-x:auto; margin:18px 0; padding-bottom:4px; }
-.filter {
-  border:1px solid var(--line); background:white; color:#7d847b;
-  padding:8px 12px; border-radius:20px; white-space:nowrap; font-size:11px;
-}
+.filter { border:1px solid var(--line); background:white; color:#7d847b; padding:8px 12px; border-radius:20px; white-space:nowrap; font-size:11px; }
 .filter.active { background:var(--green); color:white; border-color:var(--green); }
 .inline-form { display:flex; gap:8px; margin-bottom:16px; }
 .inline-form input { flex:1; }
 .money { font-size:17px; font-weight:700; color:var(--green-dark); }
-.note-card {
-  padding:16px; background:#fbfbf8; border:1px solid var(--line);
-  border-radius:12px; margin-bottom:10px;
-}
+.note-card { padding:16px; background:#fbfbf8; border:1px solid var(--line); border-radius:12px; margin-bottom:10px; }
 .note-text { white-space:pre-wrap; line-height:1.7; font-size:13px; }
 .note-date { color:var(--muted); font-size:10px; margin-top:10px; }
-.link-box {
-  background:#f8faf6; border:1px dashed #cbd7c9; border-radius:12px;
-  padding:16px; word-break:break-all; font-size:12px; line-height:1.7;
-}
+.link-box { background:#f8faf6; border:1px dashed #cbd7c9; border-radius:12px; padding:16px; word-break:break-all; font-size:12px; line-height:1.7; }
 .progress { height:7px; background:#edf0e9; border-radius:10px; overflow:hidden; margin-top:12px; }
-.progress > div { height:100%; background:var(--green); border-radius:10px; }
+.progress>div { height:100%; background:var(--green); border-radius:10px; }
 footer { text-align:center; color:#b0b5ad; font-size:10px; letter-spacing:2px; margin-top:48px; }
 @media(max-width:650px) {
   .app { padding:26px 15px 60px; }
@@ -165,12 +117,42 @@ footer { text-align:center; color:#b0b5ad; font-size:10px; letter-spacing:2px; m
   .grid { grid-template-columns:1fr; gap:0; }
   .stat-grid { grid-template-columns:1fr 1fr; }
   .tab { padding:11px 13px; }
+  .landing-card { padding:22px; }
 }
 </style>
 </head>
 
 <body>
-<div class="app">
+
+<!-- 첫 화면: 새 공간 만들기 / 기존 링크 입장 -->
+<section class="landing" id="landing">
+  <div class="landing-inner">
+    <div class="landing-eyebrow">A NEW CHAPTER BEGINS</div>
+    <h1>OUR WEDDING</h1>
+    <div class="landing-subtitle">
+      우리의 결혼을 함께 준비하는 작은 공간<br>
+      두 사람만의 웨딩 플래너를 시작해 보세요.
+    </div>
+
+    <div class="landing-card">
+      <h2>우리의 공간 만들기</h2>
+      <p>새로운 커플 전용 공간을 만들어요. 공간이 만들어지면 두 사람이 함께 사용할 수 있는 비밀 링크가 발급돼요.</p>
+      <button class="landing-btn" onclick="createRoom()">우리의 공간 만들기</button>
+
+      <div class="landing-divider">이미 공간이 있나요?</div>
+
+      <h2>기존 공간으로 입장하기</h2>
+      <p>상대방에게 받은 OUR WEDDING 공유 링크를 아래에 붙여넣어 주세요.</p>
+      <input class="landing-input" id="existingRoomUrl" placeholder="공유받은 링크를 여기에 붙여넣기">
+      <button class="landing-btn secondary" onclick="enterExistingRoom()">기존 공간 입장하기</button>
+    </div>
+
+    <div class="landing-foot">MADE WITH LOVE · OUR WEDDING</div>
+  </div>
+</section>
+
+<!-- 웨딩 플래너 앱 -->
+<div class="app hidden" id="app">
   <header>
     <div class="eyebrow">A NEW CHAPTER BEGINS</div>
     <h1>OUR WEDDING</h1>
@@ -190,21 +172,11 @@ footer { text-align:center; color:#b0b5ad; font-size:10px; letter-spacing:2px; m
     <button class="tab" data-tab="share" onclick="showTab('share',this)">공유 링크</button>
   </nav>
 
-  <!-- 준비 체크 -->
   <section id="tab-home">
     <div class="stat-grid">
-      <div class="stat">
-        <div class="stat-label">전체 준비 항목</div>
-        <div class="stat-value" id="taskTotal">0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">완료한 항목</div>
-        <div class="stat-value" id="taskDone">0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">진행률</div>
-        <div class="stat-value" id="taskPercent">0%</div>
-      </div>
+      <div class="stat"><div class="stat-label">전체 준비 항목</div><div class="stat-value" id="taskTotal">0</div></div>
+      <div class="stat"><div class="stat-label">완료한 항목</div><div class="stat-value" id="taskDone">0</div></div>
+      <div class="stat"><div class="stat-label">진행률</div><div class="stat-value" id="taskPercent">0%</div></div>
     </div>
     <div class="panel" style="margin-top:18px">
       <h2>Wedding Checklist</h2>
@@ -217,7 +189,6 @@ footer { text-align:center; color:#b0b5ad; font-size:10px; letter-spacing:2px; m
     </div>
   </section>
 
-  <!-- 예산 -->
   <section id="tab-budget" class="hidden">
     <div class="panel">
       <h2>Our Wedding Budget</h2>
@@ -227,18 +198,9 @@ footer { text-align:center; color:#b0b5ad; font-size:10px; letter-spacing:2px; m
         <input id="budgetGoal" type="number" min="0" placeholder="예: 30000000" onchange="saveBudgetGoal()">
       </div>
       <div class="stat-grid">
-        <div class="stat">
-          <div class="stat-label">예산 목표</div>
-          <div class="stat-value" id="budgetGoalText">0원</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">현재 지출</div>
-          <div class="stat-value" id="expenseTotal">0원</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">남은 예산</div>
-          <div class="stat-value" id="budgetRemain">0원</div>
-        </div>
+        <div class="stat"><div class="stat-label">예산 목표</div><div class="stat-value" id="budgetGoalText">0원</div></div>
+        <div class="stat"><div class="stat-label">현재 지출</div><div class="stat-value" id="expenseTotal">0원</div></div>
+        <div class="stat"><div class="stat-label">남은 예산</div><div class="stat-value" id="budgetRemain">0원</div></div>
       </div>
       <div class="progress"><div id="budgetProgress" style="width:0%"></div></div>
     </div>
@@ -246,49 +208,24 @@ footer { text-align:center; color:#b0b5ad; font-size:10px; letter-spacing:2px; m
       <h2>지출 내역 추가</h2>
       <p class="panel-desc">계약금, 예약금, 결제 금액을 기록해요.</p>
       <div class="grid">
-        <div class="field">
-          <label>항목</label>
-          <input id="expenseName" placeholder="예: 스튜디오 계약금">
-        </div>
-        <div class="field">
-          <label>금액 (원)</label>
-          <input id="expenseAmount" type="number" min="0" placeholder="예: 500000">
-        </div>
+        <div class="field"><label>항목</label><input id="expenseName" placeholder="예: 스튜디오 계약금"></div>
+        <div class="field"><label>금액 (원)</label><input id="expenseAmount" type="number" min="0" placeholder="예: 500000"></div>
       </div>
-      <div class="field">
-        <label>메모</label>
-        <input id="expenseMemo" placeholder="결제일, 업체명 등">
-      </div>
+      <div class="field"><label>메모</label><input id="expenseMemo" placeholder="결제일, 업체명 등"></div>
       <button class="btn" onclick="addExpense()">지출 추가</button>
     </div>
-    <div class="panel">
-      <h2>Expense History</h2>
-      <div class="item-list" id="expenseList"></div>
-    </div>
+    <div class="panel"><h2>Expense History</h2><div class="item-list" id="expenseList"></div></div>
   </section>
 
-  <!-- 신혼집 -->
   <section id="tab-homeplan" class="hidden">
     <div class="panel">
       <h2>Our Future Home</h2>
       <p class="panel-desc">함께 꿈꾸는 집과 주거 자금을 정리해요.</p>
-      <div class="field">
-        <label>목표 주거 자금 (원)</label>
-        <input id="homeGoal" type="number" min="0" placeholder="예: 200000000" onchange="saveHomeGoal()">
-      </div>
+      <div class="field"><label>목표 주거 자금 (원)</label><input id="homeGoal" type="number" min="0" placeholder="예: 200000000" onchange="saveHomeGoal()"></div>
       <div class="stat-grid">
-        <div class="stat">
-          <div class="stat-label">목표 자금</div>
-          <div class="stat-value" id="homeGoalText">0원</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">현재 모은 금액</div>
-          <div class="stat-value" id="savingTotal">0원</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">목표 달성률</div>
-          <div class="stat-value" id="savingPercent">0%</div>
-        </div>
+        <div class="stat"><div class="stat-label">목표 자금</div><div class="stat-value" id="homeGoalText">0원</div></div>
+        <div class="stat"><div class="stat-label">현재 모은 금액</div><div class="stat-value" id="savingTotal">0원</div></div>
+        <div class="stat"><div class="stat-label">목표 달성률</div><div class="stat-value" id="savingPercent">0%</div></div>
       </div>
       <div class="progress"><div id="savingProgress" style="width:0%"></div></div>
     </div>
@@ -296,14 +233,8 @@ footer { text-align:center; color:#b0b5ad; font-size:10px; letter-spacing:2px; m
       <h2>우리의 자금 기록</h2>
       <p class="panel-desc">각자의 저축이나 함께 모은 금액을 기록해요.</p>
       <div class="grid">
-        <div class="field">
-          <label>항목 / 이름</label>
-          <input id="savingName" placeholder="예: 나의 청약 저축">
-        </div>
-        <div class="field">
-          <label>금액 (원)</label>
-          <input id="savingAmount" type="number" min="0" placeholder="예: 10000000">
-        </div>
+        <div class="field"><label>항목 / 이름</label><input id="savingName" placeholder="예: 나의 청약 저축"></div>
+        <div class="field"><label>금액 (원)</label><input id="savingAmount" type="number" min="0" placeholder="예: 10000000"></div>
       </div>
       <button class="btn" onclick="addSaving()">자금 추가</button>
       <div class="item-list" id="savingList" style="margin-top:16px"></div>
@@ -312,25 +243,15 @@ footer { text-align:center; color:#b0b5ad; font-size:10px; letter-spacing:2px; m
       <h2>관심 있는 집 / 매물</h2>
       <p class="panel-desc">관심 지역, 아파트, 청약 정보를 기록해요.</p>
       <div class="grid">
-        <div class="field">
-          <label>이름</label>
-          <input id="propertyName" placeholder="예: 관심 아파트 또는 지역">
-        </div>
-        <div class="field">
-          <label>가격 / 예산</label>
-          <input id="propertyPrice" placeholder="예: 8억 원">
-        </div>
+        <div class="field"><label>이름</label><input id="propertyName" placeholder="예: 관심 아파트 또는 지역"></div>
+        <div class="field"><label>가격 / 예산</label><input id="propertyPrice" placeholder="예: 8억 원"></div>
       </div>
-      <div class="field">
-        <label>링크 또는 메모</label>
-        <textarea id="propertyMemo" placeholder="위치, 평형, 청약 일정, 확인할 사항 등"></textarea>
-      </div>
+      <div class="field"><label>링크 또는 메모</label><textarea id="propertyMemo" placeholder="위치, 평형, 청약 일정, 확인할 사항 등"></textarea></div>
       <button class="btn" onclick="addProperty()">관심 목록에 추가</button>
       <div class="item-list" id="propertyList" style="margin-top:16px"></div>
     </div>
   </section>
 
-  <!-- 사이트 모음 -->
   <section id="tab-collection" class="hidden">
     <div class="panel">
       <h2>OUR COLLECTION</h2>
@@ -339,35 +260,18 @@ footer { text-align:center; color:#b0b5ad; font-size:10px; letter-spacing:2px; m
         <div class="field">
           <label>카테고리</label>
           <select id="collectionCategory">
-            <option value="예물">예물</option>
-            <option value="스튜디오">스튜디오</option>
-            <option value="드레스·메이크업">드레스·메이크업</option>
-            <option value="예식장">예식장</option>
-            <option value="신혼여행">신혼여행</option>
-            <option value="신혼집">신혼집</option>
-            <option value="기타">기타</option>
+            <option value="예물">예물</option><option value="스튜디오">스튜디오</option>
+            <option value="드레스·메이크업">드레스·메이크업</option><option value="예식장">예식장</option>
+            <option value="신혼여행">신혼여행</option><option value="신혼집">신혼집</option><option value="기타">기타</option>
           </select>
         </div>
-        <div class="field">
-          <label>업체명 / 사이트 이름</label>
-          <input id="collectionName" placeholder="예: 마음에 드는 예물 브랜드">
-        </div>
+        <div class="field"><label>업체명 / 사이트 이름</label><input id="collectionName" placeholder="예: 마음에 드는 예물 브랜드"></div>
       </div>
-      <div class="field">
-        <label>사이트 주소</label>
-        <input id="collectionUrl" type="url" placeholder="https://example.com">
-      </div>
-      <div class="field">
-        <label>예상 가격 / 상담 금액 (선택)</label>
-        <input id="collectionPrice" placeholder="예: 150만 원 / 상담 후 확인">
-      </div>
-      <div class="field">
-        <label>메모</label>
-        <textarea id="collectionMemo" placeholder="마음에 드는 점, 상담 내용, 비교할 사항 등을 적어주세요."></textarea>
-      </div>
+      <div class="field"><label>사이트 주소</label><input id="collectionUrl" type="url" placeholder="https://example.com"></div>
+      <div class="field"><label>예상 가격 / 상담 금액 (선택)</label><input id="collectionPrice" placeholder="예: 150만 원 / 상담 후 확인"></div>
+      <div class="field"><label>메모</label><textarea id="collectionMemo" placeholder="마음에 드는 점, 상담 내용, 비교할 사항 등을 적어주세요."></textarea></div>
       <button class="btn full" onclick="addCollection()">컬렉션에 저장하기</button>
     </div>
-
     <div class="panel">
       <h2>Saved Websites</h2>
       <p class="panel-desc">저장한 사이트를 카테고리별로 모아볼 수 있어요.</p>
@@ -377,34 +281,24 @@ footer { text-align:center; color:#b0b5ad; font-size:10px; letter-spacing:2px; m
     </div>
   </section>
 
-  <!-- 기록 -->
   <section id="tab-memory" class="hidden">
     <div class="panel">
       <h2>Our Little Moments</h2>
       <p class="panel-desc">결혼을 준비하며 나누고 싶은 생각과 순간을 기록해요.</p>
-      <div class="field">
-        <label>오늘의 기록</label>
-        <textarea id="noteInput" placeholder="오늘 함께 이야기한 것, 기억하고 싶은 순간..."></textarea>
-      </div>
+      <div class="field"><label>오늘의 기록</label><textarea id="noteInput" placeholder="오늘 함께 이야기한 것, 기억하고 싶은 순간..."></textarea></div>
       <button class="btn" onclick="addNote()">기록 남기기</button>
     </div>
-    <div class="panel">
-      <h2>Memory Archive</h2>
-      <div id="noteList"></div>
-    </div>
+    <div class="panel"><h2>Memory Archive</h2><div id="noteList"></div></div>
   </section>
 
-  <!-- 공유 -->
   <section id="tab-share" class="hidden">
     <div class="panel">
       <h2>Our Private Space</h2>
       <p class="panel-desc">이 링크를 두 사람이 함께 사용하면 같은 공간에 기록이 저장돼요.</p>
       <div class="link-box" id="shareUrl">공유 링크를 준비하고 있어요.</div>
-      <div class="actions" style="margin-top:14px">
-        <button class="btn" onclick="copyShareLink()">공유 링크 복사</button>
-      </div>
+      <div class="actions" style="margin-top:14px"><button class="btn" onclick="copyShareLink()">공유 링크 복사</button></div>
       <p class="panel-desc" style="margin-top:18px;margin-bottom:0">
-        이 링크 자체가 공간에 들어오는 열쇠예요. 링크를 받은 사람은 내용을 보고 수정할 수 있으니, 믿을 수 있는 상대에게만 전달해 주세요. 링크가 다른 사람에게 전달되면 그 사람도 접근할 수 있어요.
+        이 링크 자체가 공간에 들어오는 열쇠예요. 링크를 받은 사람은 내용을 보고 수정할 수 있으니 믿을 수 있는 상대에게만 전달해 주세요. 링크가 다른 사람에게 전달되면 그 사람도 접근할 수 있어요.
       </p>
     </div>
   </section>
@@ -415,9 +309,7 @@ footer { text-align:center; color:#b0b5ad; font-size:10px; letter-spacing:2px; m
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import {
-  getDatabase, ref, onValue, set, push, remove
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+import { getDatabase, ref, onValue, set, push, remove } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAG_L39zp-G7XCpUoqwGXrPgiB4W3brwUw",
@@ -433,18 +325,11 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-let token = location.hash.slice(1);
-if (!/^[A-Za-z0-9_-]{40,60}$/.test(token)) {
-  const bytes = new Uint8Array(32);
-  crypto.getRandomValues(bytes);
-  token = btoa(String.fromCharCode(...bytes))
-    .replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");
-  history.replaceState(null, "", location.pathname + location.search + "#" + token);
-}
-
-const dataRef = ref(db, `couples/${token}/data`);
+let token = null;
+let dataRef = null;
 let data = {};
 let ready = false;
+let roomStarted = false;
 
 const $ = id => document.getElementById(id);
 const money = n => Number(n || 0).toLocaleString("ko-KR") + "원";
@@ -452,15 +337,94 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 }[ch]));
 const entries = obj => Object.entries(obj || {});
-const makeId = () => push(ref(db, "ids")).key;
+
+function validToken(value) {
+  return /^[A-Za-z0-9_-]{40,60}$/.test(value || "");
+}
 
 function setStatus(message) {
   $("syncStatus").textContent = message;
 }
 
+/* 새 공간 만들기: 예측하기 어려운 256비트 토큰 생성 */
+window.createRoom = () => {
+  if (!window.crypto || !crypto.getRandomValues) {
+    alert("안전한 비밀 링크를 만들 수 없는 브라우저예요. 최신 Chrome이나 Edge를 이용해 주세요.");
+    return;
+  }
+
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+
+  const newToken = btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=/g, "");
+
+  history.replaceState(null, "", location.pathname + location.search + "#" + newToken);
+  startRoom(newToken);
+};
+
+/* 기존 공유 링크로 입장 */
+window.enterExistingRoom = () => {
+  const input = $("existingRoomUrl").value.trim();
+  if (!input) {
+    alert("공유받은 링크를 붙여넣어 주세요.");
+    return;
+  }
+
+  try {
+    const url = new URL(input);
+    const current = new URL(location.href);
+
+    if (url.origin !== current.origin || url.pathname !== current.pathname) {
+      alert("현재 OUR WEDDING 사이트의 공유 링크를 입력해 주세요.");
+      return;
+    }
+
+    const roomToken = url.hash.slice(1);
+    if (!validToken(roomToken)) {
+      alert("올바른 공유 링크가 아니에요. 링크 전체를 다시 확인해 주세요.");
+      return;
+    }
+
+    location.hash = roomToken;
+    startRoom(roomToken);
+  } catch (error) {
+    alert("링크 형식이 올바르지 않아요. 공유받은 주소 전체를 붙여넣어 주세요.");
+  }
+};
+
+/* 방 진입 공통 처리 */
+function startRoom(roomToken) {
+  if (!validToken(roomToken) || roomStarted) return;
+
+  roomStarted = true;
+  token = roomToken;
+  dataRef = ref(db, `couples/${token}/data`);
+
+  $("landing").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("coupleStatus").textContent = "우리 둘만의 공간";
+  $("shareUrl").textContent = location.href;
+
+  init();
+}
+
+/* 페이지를 열었을 때 비밀 링크가 있으면 기존 방으로 입장 */
+const initialToken = location.hash.slice(1);
+if (validToken(initialToken)) {
+  startRoom(initialToken);
+} else {
+  $("landing").classList.remove("hidden");
+  $("app").classList.add("hidden");
+}
+
 async function init() {
   try {
+    setStatus("Firebase 연결 중");
     await signInAnonymously(auth);
+
     onValue(dataRef, snapshot => {
       data = snapshot.val() || {};
       ready = true;
@@ -471,11 +435,12 @@ async function init() {
       setStatus("데이터 연결 오류");
       alert("데이터를 불러오지 못했어요. Firebase 데이터베이스 규칙을 확인해 주세요.");
     });
+
     $("shareUrl").textContent = location.href;
   } catch (error) {
-    console.error(error);
+    console.error("Firebase 인증 오류:", error);
     setStatus("로그인 연결 실패");
-    alert("Firebase 익명 인증에 실패했어요. Authentication에서 Anonymous 로그인을 활성화했는지 확인해 주세요.");
+    alert("Firebase 익명 인증에 실패했어요.\n오류 코드: " + (error.code || "확인할 수 없음") + "\n\nFirebase Authentication에서 Anonymous 로그인이 활성화되어 있는지 확인해 주세요.");
   }
 }
 
@@ -524,7 +489,6 @@ window.addTask = async () => {
   await add("tasks", { name, done:false, createdAt:Date.now() });
   $("taskInput").value = "";
 };
-
 window.toggleTask = (id, checked) => save(`tasks/${id}/done`, checked);
 window.deleteTask = id => del("tasks", id);
 
@@ -567,8 +531,7 @@ function renderBudget() {
   $("expenseList").innerHTML = expenses.length ? expenses.sort((a,b) => (b[1].createdAt||0)-(a[1].createdAt||0)).map(([id,e]) => `
     <div class="item-card">
       <div class="item-head">
-        <div><div class="item-title">${escapeHTML(e.name)}</div>
-        <div class="item-sub">${escapeHTML(e.memo || "")}</div></div>
+        <div><div class="item-title">${escapeHTML(e.name)}</div><div class="item-sub">${escapeHTML(e.memo || "")}</div></div>
         <div class="money">${money(e.amount)}</div>
       </div>
       <div class="card-actions"><button class="btn danger small" onclick="deleteExpense('${id}')">삭제</button></div>
@@ -605,6 +568,7 @@ function renderHomePlan() {
   const savings = entries(data.savings);
   const total = savings.reduce((sum,[,s]) => sum + Number(s.amount || 0),0);
   const percent = goal ? Math.round(total/goal*100) : 0;
+
   $("homeGoal").value = data.homeGoal ?? "";
   $("homeGoalText").textContent = money(goal);
   $("savingTotal").textContent = money(total);
@@ -647,14 +611,9 @@ window.addCollection = async () => {
   } catch {
     return alert("올바른 사이트 주소를 입력해 주세요.");
   }
-  if (!["http:","https:"].includes(url.protocol)) {
-    return alert("http 또는 https 주소만 저장할 수 있어요.");
-  }
+  if (!["http:","https:"].includes(url.protocol)) return alert("http 또는 https 주소만 저장할 수 있어요.");
 
-  await add("collections", {
-    category, name, url:url.href, price, memo,
-    favorite:false, createdAt:Date.now()
-  });
+  await add("collections", { category, name, url:url.href, price, memo, favorite:false, createdAt:Date.now() });
 
   $("collectionName").value = "";
   $("collectionUrl").value = "";
@@ -670,6 +629,7 @@ window.toggleFavorite = (id, current) => save(`collections/${id}/favorite`, !cur
 window.editCollection = async id => {
   const item = (data.collections || {})[id];
   if (!item) return;
+
   const name = prompt("업체명 또는 사이트 이름", item.name || "");
   if (name === null) return;
   const rawUrl = prompt("사이트 주소", item.url || "");
@@ -766,8 +726,6 @@ function renderAll() {
   renderNotes();
   $("shareUrl").textContent = location.href;
 }
-
-init();
 </script>
 </body>
 </html>
